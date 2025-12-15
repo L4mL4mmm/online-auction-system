@@ -48,7 +48,7 @@ export default function AuctionCard({ auction }) {
           <p className="text-xs text-gray-500 mb-3">
             Seller: {auction?.sellerName || auction?.seller?.name}
           </p>
-          <Link to={`/auction/${auction._id}`}>
+          <Link to={`/app/auction/${auction._id}`}>
             <button className="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition-colors text-sm font-medium">
               View Details
             </button>

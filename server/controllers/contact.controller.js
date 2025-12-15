@@ -1,12 +1,18 @@
 import { Resend } from "resend";
-import dotenv from "dotenv"
-dotenv.config()
+import dotenv from "dotenv";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+dotenv.config();
+
+const resendApiKey = process.env.RESEND_API_KEY;
+const resend = resendApiKey ? new Resend(resendApiKey) : null;
 
 export const handleSendMessage = async (req, res) => {
     try {
         const { name, email, subject, message } = req.body;
+        if (!resend) {
+            // Avoid crashing the app when email is not configured
+            return res.status(500).json({ error: "Email service not configured. Missing RESEND_API_KEY." });
+        }
         await resend.batch.send([{
             from: `${name} <onboarding@resend.dev>`,
             to: ['hi@ihavetech.com'],

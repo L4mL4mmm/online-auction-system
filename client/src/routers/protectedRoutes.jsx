@@ -6,13 +6,19 @@ import { CreateAuction } from "../pages/CreateAuction";
 import { MyAuction } from "../pages/MyAuction";
 import Profile from "../pages/Profile";
 import Privacy from "../pages/Privacy";
+import Dashboard from "../pages/Dashboard";
 
 export const protectedRoutes = [
   {
-    path: "/",
+    path: "/app",
     element: <MainLayout />,
     errorElement: <Error />,
     children: [
+      {
+        index: true,
+        element: <Dashboard />,
+        errorElement: <Error />,
+      },
       {
         path: "auction",
         element: <AuctionList />,

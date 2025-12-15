@@ -146,7 +146,7 @@ export const AdminDashboard = () => {
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-2xl font-bold text-gray-900">Recent Active Auctions</h2>
               <Link
-                to="/auctionlist"
+                to="/app/auction"
                 className="text-blue-600 hover:text-blue-700 font-medium text-sm hover:underline"
               >
                 View All Auctions

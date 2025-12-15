@@ -37,7 +37,7 @@ export const CreateAuction = () => {
       queryClient.invalidateQueries({ queryKey: ["myauctions"] });
       queryClient.invalidateQueries({ queryKey: ["stats"] });
 
-      navigate(`/auction/${data.newAuction._id}`);
+      navigate(`/app/auction/${data.newAuction._id}`);
     },
     onError: (error) =>
       setError(error?.response?.data?.message || "Something went wrong"),

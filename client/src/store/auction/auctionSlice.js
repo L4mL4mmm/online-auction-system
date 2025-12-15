@@ -1,6 +1,10 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import axios from 'axios';
+import { mockAuctions } from '../../api/mock/data';
+
 const VITE_API = import.meta.env.VITE_API;
+const useMock = import.meta.env.VITE_USE_MOCK === "true";
+const mockDelay = async (value) => value;
 
 
 const initialState = {
@@ -17,6 +21,8 @@ export const fetchAuctions = createAsyncThunk(
     'auctions/fetchAuctions',
     async (_, { rejectWithValue }) => {
         try {
+            if (useMock) return mockDelay({ auctions: mockAuctions });
+
             const token = localStorage.getItem('token');
             if (token) {
                 axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
@@ -33,6 +39,10 @@ export const fetchUserAndProducts = createAsyncThunk(
     'auctions/fetchUserAndProducts',
     async (userId, { rejectWithValue }) => {
         try {
+            if (useMock) {
+                return mockDelay({ user: { _id: userId, name: "Demo User" }, products: mockAuctions });
+            }
+
             const token = localStorage.getItem('token');
             if (token) {
                 axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
@@ -49,6 +59,11 @@ export const fetchAuctionById = createAsyncThunk(
     'auctions/fetchAuctionById',
     async (productId, { rejectWithValue }) => {
         try {
+            if (useMock) {
+                const found = mockAuctions.find(a => a._id === productId) || mockAuctions[0];
+                return mockDelay({ auction: found });
+            }
+
             const token = localStorage.getItem('token');
             if (token) {
                 axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;

@@ -1,11 +1,16 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import axios from 'axios';
+import { mockUser } from '../../api/mock/data';
 
 const VITE_API = import.meta.env.VITE_API;
+const useMock = import.meta.env.VITE_USE_MOCK === "true";
+const mockDelay = async (value) => value;
 
 // Return user if loggedin
 export const checkAuth = createAsyncThunk('auth/checkAuth', async (_, { rejectWithValue }) => {
     try {
+        if (useMock) return mockDelay(mockUser);
+
         const response = await axios.get(`${VITE_API}/user`, {
             withCredentials: true,
         });
@@ -18,6 +23,8 @@ export const checkAuth = createAsyncThunk('auth/checkAuth', async (_, { rejectWi
 // login 
 export const login = createAsyncThunk('auth/login', async ({ email, password }, { rejectWithValue }) => {
     try {
+        if (useMock) return mockDelay(mockUser);
+
         await axios.post(`${VITE_API}/auth/login`, { email, password }, {
             withCredentials: true,
         });
@@ -35,6 +42,8 @@ export const login = createAsyncThunk('auth/login', async ({ email, password }, 
 // signup
 export const signup = createAsyncThunk('auth/signup', async ({ name, email, password }, { rejectWithValue }) => {
     try {
+        if (useMock) return mockDelay(mockUser);
+
         await axios.post(`${VITE_API}/auth/signup`, { name, email, password }, {
             withCredentials: true,
         });
@@ -52,6 +61,8 @@ export const signup = createAsyncThunk('auth/signup', async ({ name, email, pass
 // logout
 export const logout = createAsyncThunk('auth/logout', async (_, { rejectWithValue }) => {
     try {
+        if (useMock) return mockDelay(null);
+
         await axios.post(`${VITE_API}/auth/logout`, {}, {
             withCredentials: true,
         });

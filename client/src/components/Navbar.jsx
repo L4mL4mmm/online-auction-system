@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 import { logout } from "../store/auth/authSlice";
+import { useTheme } from "../context/ThemeContext";
 import {
   MdOutlineCreate,
   MdOutlineDashboard,
@@ -17,6 +18,8 @@ import {
   IoCloseSharp,
   IoDocumentTextOutline,
   IoLogOutOutline,
+  IoMoonOutline,
+  IoSunnyOutline,
 } from "react-icons/io5";
 import { RiAuctionLine } from "react-icons/ri";
 
@@ -25,6 +28,7 @@ export const Navbar = () => {
   const navigate = useNavigate();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { user } = useSelector((state) => state.auth);
+  const { theme, toggleTheme } = useTheme();
 
   // User logout
   const handleLogout = () => {
@@ -50,13 +54,13 @@ export const Navbar = () => {
 
   return (
     <>
-      <header className="bg-white shadow-sm sticky top-0 z-40">
+      <header className="bg-white dark:bg-gray-900 shadow-sm sticky top-0 z-40 transition-colors duration-300">
         <div className="container mx-auto px-4 py-4">
           <div className="flex justify-between items-center">
             {/* Logo */}
             <Link to="/" className="flex items-center space-x-2">
-              <RiAuctionLine className="h-6 w-6 text-gray-700 " />
-              <span className="text-xl font-bold text-gray-900 ">
+              <RiAuctionLine className="h-6 w-6 text-gray-700 dark:text-gray-300" />
+              <span className="text-xl font-bold text-gray-900 dark:text-white">
                 Online Auction
               </span>
             </Link>
@@ -69,40 +73,56 @@ export const Navbar = () => {
                   key={item.link}
                   className={({ isActive }) =>
                     isActive
-                      ? "text-indigo-600 hover:text-indigo-800 font-medium"
-                      : "text-gray-600 hover:text-gray-800 font-medium"
+                      ? "text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 font-medium"
+                      : "text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-white font-medium"
                   }
                 >
                   {item.name}
                 </NavLink>
               ))}
+
+              {/* Theme Toggle Button */}
+              <button
+                onClick={toggleTheme}
+                className="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+                aria-label="Toggle theme"
+              >
+                {theme === 'dark' ? <IoSunnyOutline className="h-5 w-5" /> : <IoMoonOutline className="h-5 w-5" />}
+              </button>
             </nav>
 
             {/* Mobile Menu Button */}
-            <button
-              onClick={toggleMenu}
-              className="text-gray-600 hover:text-gray-900 focus:outline-none"
-              aria-expanded={isMenuOpen}
-              aria-label="Toggle menu"
-            >
-              <MdMenuOpen className="h-6 w-6" />
-            </button>
+            <div className="flex items-center gap-2 md:hidden">
+              <button
+                onClick={toggleTheme}
+                className="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+                aria-label="Toggle theme"
+              >
+                {theme === 'dark' ? <IoSunnyOutline className="h-5 w-5" /> : <IoMoonOutline className="h-5 w-5" />}
+              </button>
+              <button
+                onClick={toggleMenu}
+                className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white focus:outline-none"
+                aria-expanded={isMenuOpen}
+                aria-label="Toggle menu"
+              >
+                <MdMenuOpen className="h-6 w-6" />
+              </button>
+            </div>
           </div>
         </div>
       </header>
 
       {/* Mobile Menu Drawer */}
       <div
-        className={`fixed inset-0 bg-black bg-opacity-50 z-50 transition-opacity duration-300 ${
-          isMenuOpen ? "opacity-70" : "opacity-0 pointer-events-none"
-        }`}
+        className={`fixed inset-0 bg-black bg-opacity-50 z-50 transition-opacity duration-300 ${isMenuOpen ? "opacity-70" : "opacity-0 pointer-events-none"
+          }`}
         onClick={() => setIsMenuOpen(false)}
       />
 
       <div
-        className={`fixed top-0 right-0 h-full w-72 bg-white shadow-xl z-50 transform transition-transform duration-300 ease-in-out ${
-          isMenuOpen ? "translate-x-0" : "translate-x-full"
-        }`}
+        className={`fixed top-0 right-0 h-full w-72 bg-white shadow-xl z-50 transform transition-transform duration-300 ease-in-out ${isMenuOpen ? "translate-x-0" : "translate-x-full"
+          }`}
       >
         <div className="flex justify-between items-center p-4 border-b border-gray-200">
           <div className="flex items-center space-x-2">
@@ -265,22 +285,22 @@ const navMenu = [
 const protectedNavLink = [
   {
     name: "Dashboard",
-    link: "/",
+    link: "/app",
     icon: <MdOutlineDashboard className="mr-3 h-5 w-5" />,
   },
   {
     name: "Create Auction",
-    link: "/create",
+    link: "/app/create",
     icon: <MdOutlineCreate className="mr-3 h-5 w-5" />,
   },
   {
     name: "View Auction",
-    link: "/auction",
+    link: "/app/auction",
     icon: <RiAuctionLine className="mr-3 h-5 w-5" />,
   },
   {
     name: "My Auction",
-    link: "/myauction",
+    link: "/app/myauction",
     icon: <MdAttachMoney className="mr-3 h-5 w-5" />,
   },
   {
@@ -290,12 +310,12 @@ const protectedNavLink = [
   },
   {
     name: "Profile",
-    link: "/profile",
+    link: "/app/profile",
     icon: <MdOutlineAccountCircle className="mr-3 h-5 w-5" />,
   },
   {
     name: "Privacy",
-    link: "/privacy",
+    link: "/app/privacy",
     icon: <MdOutlinePrivacyTip className="mr-3 h-5 w-5" />,
   },
 ];
@@ -308,17 +328,17 @@ const adminNavLink = [
   },
   {
     name: "Dashboard",
-    link: "/",
+    link: "/app",
     icon: <MdOutlineDashboard className="mr-3 h-5 w-5" />,
   },
   {
     name: "Create Auction",
-    link: "/create",
+    link: "/app/create",
     icon: <MdOutlineCreate className="mr-3 h-5 w-5" />,
   },
   {
     name: "View Auction",
-    link: "/auction",
+    link: "/app/auction",
     icon: <RiAuctionLine className="mr-3 h-5 w-5" />,
   },
 ];

@@ -4,13 +4,13 @@ import { Link } from "react-router";
 
 export const Auction = () => {
   return (
-    <section className="py-20 bg-white">
+    <section className="py-20 bg-white dark:bg-gray-900 transition-colors duration-300">
       <div className="container mx-auto px-4">
         <div className="flex justify-between items-center mb-8">
-          <h2 className="text-2xl font-bold text-gray-900">Live Auctions</h2>
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Live Auctions</h2>
           <Link
             to="/signup"
-            className="text-gray-700 hover:text-gray-900 flex items-center"
+            className="text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white flex items-center"
           >
             View all <FaChevronRight className="h-4 w-4 ml-1" />
           </Link>
@@ -18,7 +18,7 @@ export const Auction = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-2">
           {/* Auction Item 1 */}
-          <div className="border border-gray-200 rounded-md overflow-hidden hover:shadow-lg transition-shadow bg-white">
+          <div className="border border-gray-200 dark:border-gray-700 rounded-md overflow-hidden hover:shadow-lg transition-shadow bg-white dark:bg-gray-800">
             <div className="relative">
               <img
                 src="https://res.cloudinary.com/dhv8qx1qy/image/upload/v1750644725/miekytfqgwnlj4jqai5k.png"
@@ -31,13 +31,13 @@ export const Auction = () => {
               </div>
             </div>
             <div className="p-4">
-              <h3 className="font-semibold text-gray-900 mb-2 line-clamp-2">
+              <h3 className="font-semibold text-gray-900 dark:text-white mb-2 line-clamp-2">
                 Vintage Film Camera - Excellent Condition
               </h3>
               <div className="flex items-center justify-between mb-3">
                 <div>
-                  <p className="text-sm text-gray-500">Current Bid</p>
-                  <p className="text-lg font-bold text-gray-900">$245.00</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">Current Bid</p>
+                  <p className="text-lg font-bold text-gray-900 dark:text-white">$245.00</p>
                 </div>
                 <div className="text-right">
                   <p className="text-sm text-gray-500">Bids</p>
@@ -45,9 +45,9 @@ export const Auction = () => {
                 </div>
               </div>
               <Link to='/signup'>
-              <div className="w-full bg-indigo-900 hover:bg-indigo-800 text-white text-center py-2 px-4 rounded-sm font-medium transition-colors">
-                Place Bid
-              </div>
+                <div className="w-full bg-indigo-900 hover:bg-indigo-800 text-white text-center py-2 px-4 rounded-sm font-medium transition-colors">
+                  Place Bid
+                </div>
               </Link>
             </div>
           </div>
@@ -80,9 +80,9 @@ export const Auction = () => {
                 </div>
               </div>
               <Link to='/signup'>
-              <div className="w-full bg-indigo-900 hover:bg-indigo-800 text-white text-center py-2 px-4 rounded-sm font-medium transition-colors">
-                Place Bid
-              </div>
+                <div className="w-full bg-indigo-900 hover:bg-indigo-800 text-white text-center py-2 px-4 rounded-sm font-medium transition-colors">
+                  Place Bid
+                </div>
               </Link>
             </div>
           </div>
@@ -115,9 +115,9 @@ export const Auction = () => {
                 </div>
               </div>
               <Link to='/signup'>
-              <div className="w-full bg-indigo-900 hover:bg-indigo-800 text-white text-center py-2 px-4 rounded-sm font-medium transition-colors">
-                Place Bid
-              </div>
+                <div className="w-full bg-indigo-900 hover:bg-indigo-800 text-white text-center py-2 px-4 rounded-sm font-medium transition-colors">
+                  Place Bid
+                </div>
               </Link>
             </div>
           </div>
