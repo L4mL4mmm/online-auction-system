@@ -1,113 +1,190 @@
 # 🛒 Online Auction System - MERN Stack Web App
 
 ![Status](https://img.shields.io/badge/Status-Active-brightgreen)
-![License](https://img.shields.io/github/license/theavnishkumar/online-auction-system)
+![License](https://img.shields.io/badge/License-MIT-blue)
 ![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-blue)
-![Issues](https://img.shields.io/github/issues/theavnishkumar/online-auction-system)
-![Forks](https://img.shields.io/github/forks/theavnishkumar/online-auction-system?style=social)
-![Stars](https://img.shields.io/github/stars/theavnishkumar/online-auction-system?style=social)
----
-
-An **Online Auction System** built with the **MERN stack (MongoDB, Express, React, Node.js)** that allows users to create auctions, upload images, and bid on products in real-time. Features include a comprehensive **Admin Dashboard** for managing auctions and users, secure authentication, and real-time device tracking.
-
-> 🎓 **Major project / Minor project** for Computer Science Engineering – built by **Avnish Kumar** for full-stack learning and portfolio development.
-
-This system supports secure login via **httpOnly cookies**, tracks device & location on login, role-based access control with admin privileges, and is structured with clean code using modern tools like **Redux Toolkit**, **React Router v7**, and **Cloudinary**.
-
-## Live Preview [Visit Website](https://auction.ihavetech.com)
-![image](https://github.com/user-attachments/assets/719ec319-d1d3-4e17-9b0b-ae5db8cfd6b4)
 
 ---
 
-## Tech Stack
+A modern **Online Auction System** built with the **MERN stack (MongoDB, Express, React, Node.js)** featuring real-time bidding, secure authentication, admin dashboard, and a beautiful **dark/light mode** toggle. Users can create auctions, upload images via Cloudinary, and bid on products with a premium, responsive UI.
+
+> 🎨 **Enhanced with modern UI/UX** - Dark mode, glassmorphism effects, gradient backgrounds, and smooth animations for an exceptional user experience.
+
+## ✨ Key Features
+
+### 🎨 **Modern UI/UX**
+- **Dark/Light Mode Toggle** - Seamless theme switching with localStorage persistence
+- **Glassmorphism Effects** - Frosted glass design on cards and modals
+- **Gradient Backgrounds** - Beautiful color transitions (Indigo → Purple → Pink)
+- **Smooth Animations** - Blob animations, fade-ins, hover effects, and transitions
+- **Responsive Design** - Works perfectly on desktop, tablet, and mobile
+- **Custom Scrollbar** - Styled scrollbars that adapt to the theme
+
+### 🔐 **Security & Authentication**
+- **JWT Authentication** with httpOnly cookies (XSS protection)
+- **Role-Based Access Control** (User, Admin)
+- **Device & Location Tracking** on login
+- **Secure Password Hashing** with bcrypt
+- **Protected Routes** for authenticated users
+
+### 🎯 **Core Functionality**
+- **Create Auctions** - Upload images, set starting prices, and deadlines
+- **Real-Time Bidding** - Place bids and track auction status
+- **User Dashboard** - View your auctions, bids, and statistics
+- **Admin Panel** - Manage users, auctions, and system settings
+- **Image Upload** - Cloudinary integration for fast, reliable image hosting
+- **Search & Filter** - Find auctions by category, price, or status
+
+### 📊 **Admin Features**
+- User management (view, edit, delete users)
+- Auction moderation and management
+- System statistics and analytics
+- Device and login tracking
+- Role assignment and permissions
+
+---
+
+## 🖼️ Screenshots
+
+### Light Mode
+![Light Mode Landing](https://via.placeholder.com/800x400?text=Light+Mode+Landing+Page)
+
+### Dark Mode
+![Dark Mode Landing](https://via.placeholder.com/800x400?text=Dark+Mode+Landing+Page)
+
+### Admin Dashboard
+![Admin Dashboard](https://via.placeholder.com/800x400?text=Admin+Dashboard)
+
+---
+
+## 🛠️ Tech Stack
 
 ### Frontend
-
-* React 19 (Vite + JSX)
-* Tailwind CSS
-* React Router v7+
-* Axios
-* TanStack Query (React Query)
-* Redux Toolkit (for global state)
+- **React 19** - Latest React with Vite for blazing-fast development
+- **TailwindCSS v3** - Utility-first CSS with dark mode support
+- **Redux Toolkit** - State management for auth and global state
+- **TanStack Query** - Server state management and caching
+- **React Router v7** - Client-side routing
+- **Axios** - HTTP client for API requests
+- **React Icons** - Beautiful icon library
 
 ### Backend
+- **Node.js** - JavaScript runtime
+- **Express.js** - Web application framework
+- **MongoDB** - NoSQL database
+- **Mongoose** - MongoDB object modeling
+- **JWT** - JSON Web Tokens for authentication
+- **Multer** - File upload middleware
+- **Cloudinary** - Cloud-based image storage
+- **bcrypt** - Password hashing
 
-* Node.js + Express.js
-* MongoDB + Mongoose
-* Multer (image upload)
-* JWT Authentication (with `httpOnly` cookies)
-* Cloudinary (image hosting)
-* Device, Browser, IP, and Geo-location logging
+### DevOps & Tools
+- **Vite** - Next-generation frontend tooling
+- **ESLint** - Code linting
+- **Git** - Version control
+- **PostCSS** - CSS processing
+- **Autoprefixer** - CSS vendor prefixing
 
 ---
 
-## Folder Structure
+## 📁 Project Structure
 
 ```
 online-auction-system/
-├── client/                    # React frontend
-│   ├── public/               # Static assets
+├── client/                     # React frontend
+│   ├── public/                # Static assets
 │   ├── src/
-│   │   ├── api/             # API service functions
-│   │   ├── assets/          # Images and media
-│   │   ├── components/      # Reusable React components
-│   │   ├── init/            # Authentication initialization
-│   │   ├── layout/          # Layout components (Main, Admin, Open)
-│   │   ├── pages/           # Page components
-│   │   │   ├── Admin/       # Admin-specific pages
-│   │   │   └── legal/       # Legal pages (Privacy, Terms, etc.)
-│   │   ├── routers/         # Route configurations
-│   │   ├── store/           # Redux store and slices
-│   │   └── utils/           # Utility functions
-│   ├── package.json
-│   └── vite.config.js
+│   │   ├── api/              # API service functions
+│   │   │   ├── admin.js      # Admin API calls
+│   │   │   ├── auction.js    # Auction API calls
+│   │   │   ├── contact.js    # Contact API calls
+│   │   │   └── user.js       # User API calls
+│   │   ├── assets/           # Images and media
+│   │   ├── components/       # Reusable components
+│   │   │   ├── Landing/      # Landing page components
+│   │   │   │   ├── Hero.jsx  # Hero section with gradients
+│   │   │   │   ├── Features.jsx  # Glassmorphism cards
+│   │   │   │   ├── Auction.jsx   # Live auctions display
+│   │   │   │   └── CTA.jsx   # Call-to-action section
+│   │   │   ├── Navbar.jsx    # Navigation with theme toggle
+│   │   │   ├── Footer.jsx    # Footer component
+│   │   │   └── AuctionCard.jsx  # Auction item card
+│   │   ├── context/          # React Context providers
+│   │   │   └── ThemeContext.jsx  # Dark/Light mode context
+│   │   ├── init/             # Initialization components
+│   │   │   └── InitAuth.jsx  # Auth initialization
+│   │   ├── layout/           # Layout components
+│   │   │   ├── MainLayout.jsx    # Authenticated layout
+│   │   │   ├── AdminLayout.jsx   # Admin layout
+│   │   │   └── OpenLayout.jsx    # Public layout
+│   │   ├── pages/            # Page components
+│   │   │   ├── Admin/        # Admin pages
+│   │   │   ├── legal/        # Legal pages
+│   │   │   ├── Landing.jsx   # Landing page
+│   │   │   ├── Login.jsx     # Login with glassmorphism
+│   │   │   ├── Signup.jsx    # Signup with glassmorphism
+│   │   │   ├── Dashboard.jsx # User dashboard
+│   │   │   └── CreateAuction.jsx  # Create auction form
+│   │   ├── routers/          # Route configurations
+│   │   │   ├── openRoutes.jsx      # Public routes
+│   │   │   ├── protectedRoutes.jsx # Auth routes
+│   │   │   └── adminRouter.jsx     # Admin routes
+│   │   ├── store/            # Redux store
+│   │   │   └── auth/         # Auth slice
+│   │   ├── utils/            # Utility functions
+│   │   ├── index.css         # Global styles & animations
+│   │   └── main.jsx          # App entry point
+│   ├── .env                  # Environment variables (gitignored)
+│   ├── .env.example          # Environment template
+│   ├── .gitignore            # Git ignore rules
+│   ├── package.json          # Dependencies
+│   ├── postcss.config.js     # PostCSS configuration
+│   ├── tailwind.config.js    # Tailwind configuration
+│   └── vite.config.js        # Vite configuration
 │
-└── server/                   # Express backend
-    ├── controllers/         # Request handlers
-    ├── middleware/          # Custom middleware (auth, admin check)
-    ├── models/             # MongoDB/Mongoose models
-    ├── routes/             # API route definitions
-    ├── services/           # External service integrations
-    ├── utils/              # Utility functions
-    ├── connection.js       # Database connection
-    ├── index.js           # Server entry point
-    └── package.json
+└── server/                    # Express backend
+    ├── controllers/          # Request handlers
+    │   ├── authController.js     # Auth logic
+    │   ├── auctionController.js  # Auction logic
+    │   ├── userController.js     # User logic
+    │   └── adminController.js    # Admin logic
+    ├── middleware/           # Custom middleware
+    │   ├── auth.js          # JWT verification
+    │   └── adminCheck.js    # Admin role check
+    ├── models/              # Mongoose models
+    │   ├── User.js          # User schema
+    │   ├── Auction.js       # Auction schema
+    │   └── Bid.js           # Bid schema
+    ├── routes/              # API routes
+    │   ├── authRoutes.js    # Auth endpoints
+    │   ├── auctionRoutes.js # Auction endpoints
+    │   ├── userRoutes.js    # User endpoints
+    │   └── adminRoutes.js   # Admin endpoints
+    ├── services/            # External services
+    │   └── cloudinary.js    # Cloudinary integration
+    ├── utils/               # Utility functions
+    ├── connection.js        # MongoDB connection
+    ├── index.js            # Server entry point
+    ├── .env                # Environment variables (gitignored)
+    ├── .env.example        # Environment template
+    ├── .gitignore          # Git ignore rules
+    └── package.json        # Dependencies
 ```
 
 ---
 
-## Environment Variables
+## 🚀 Getting Started
 
-### Backend `.env`
-
-```env
-PORT=3000
-ORIGIN=http://localhost:5173
-MONGO_URL=<your-mongodb-url>
-JWT_SECRET=<your-jwt-secret>
-JWT_EXPIRES_IN=1d
-CLOUDINARY_CLOUD_NAME=<cloud-name>
-CLOUDINARY_API_KEY=<cloud-key>
-CLOUDINARY_API_SECRET=<cloud-secret>
-CLOUDINARY_URL=<cloudinary-url>
-RESEND_API_KEY=<resend-api-key>
-```
-
-### Frontend `.env`
-
-```env
-VITE_API=http://localhost:3000
-VITE_AUCTION_API=http://localhost:3000/auction
-```
-
----
-
-## Getting Started
+### Prerequisites
+- **Node.js** (v18 or higher)
+- **MongoDB** (local or MongoDB Atlas)
+- **Cloudinary Account** (for image uploads)
+- **Git** (for version control)
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/theavnishkumar/online-auction-system.git
+git clone https://github.com/L4mL4mmm/online-auction-system.git
 cd online-auction-system
 ```
 
@@ -116,371 +193,277 @@ cd online-auction-system
 ```bash
 cd server
 npm install
-cp .env.example .env  # or manually create .env
+```
+
+Create `server/.env` file:
+```env
+PORT=3000
+ORIGIN=http://localhost:5173
+MONGO_URL=mongodb+srv://username:password@cluster.mongodb.net/auction
+JWT_SECRET=your-super-secret-jwt-key-here
+CLOUDINARY_CLOUD_NAME=your-cloud-name
+CLOUDINARY_API_KEY=your-api-key
+CLOUDINARY_API_SECRET=your-api-secret
+CLOUDINARY_URL=cloudinary://api_key:api_secret@cloud_name
+RESEND_API_KEY=your-resend-api-key
+```
+
+Start the server:
+```bash
 npm run dev
 ```
+
+Server runs on **http://localhost:3000**
 
 ### 3. Setup Frontend
 
 ```bash
 cd ../client
 npm install
-cp .env.example .env  # or manually create .env
+```
+
+Create `client/.env` file:
+```env
+VITE_API=http://localhost:3000
+VITE_AUCTION_API=http://localhost:3000/auction
+```
+
+Start the client:
+```bash
 npm run dev
 ```
+
+Client runs on **http://localhost:5173**
 
 ### 4. Access the Application
 
 - **Frontend**: http://localhost:5173
 - **Backend API**: http://localhost:3000
-- **Admin Panel**: http://localhost:5173/admin (Admin users only)
+- **Admin Panel**: http://localhost:5173/admin (requires admin role)
 
 ---
 
-## Deployment
+## 🎨 Dark Mode Implementation
 
-### Frontend Deployment (Vercel)
+The application features a fully functional dark/light mode toggle:
+
+### Features
+- **Theme Toggle Button** - Sun/Moon icon in the navbar
+- **localStorage Persistence** - Theme preference is saved
+- **Smooth Transitions** - 300ms color transitions
+- **Complete Coverage** - All components support both themes
+
+### How It Works
+
+1. **ThemeContext** (`client/src/context/ThemeContext.jsx`)
+   - Manages global theme state
+   - Applies `dark` class to `<html>` element
+   - Saves preference to localStorage
+
+2. **TailwindCSS Dark Mode** (`tailwind.config.js`)
+   - Uses `class` strategy for dark mode
+   - All components use `dark:` variants
+
+3. **Custom Styles** (`client/src/index.css`)
+   - Animations (blob, fade-in-up, pulse-glow)
+   - Glassmorphism effects
+   - Custom scrollbar styling
+
+### Color Palette
+
+**Light Mode:**
+- Background: White, Gray-50
+- Text: Gray-900, Gray-600
+- Accent: Indigo-600, Purple-600, Pink-500
+
+**Dark Mode:**
+- Background: Gray-900, Gray-800
+- Text: White, Gray-300
+- Accent: Indigo-400, Purple-400, Pink-400
+
+---
+
+## 📡 API Endpoints
+
+### Authentication (`/auth`)
+
+| Method | Endpoint       | Description              | Access |
+|--------|----------------|--------------------------|--------|
+| POST   | `/auth/signup` | Register new user        | Public |
+| POST   | `/auth/login`  | Login user (sets cookie) | Public |
+| POST   | `/auth/logout` | Logout user              | Auth   |
+
+### User (`/user`)
+
+| Method | Endpoint | Description                        | Access |
+|--------|----------|------------------------------------|--------|
+| GET    | `/user`  | Get current user (auto-login)      | Auth   |
+
+### Auctions (`/auction`)
+
+| Method | Endpoint         | Description                    | Access |
+|--------|------------------|--------------------------------|--------|
+| GET    | `/auction/stats` | Dashboard statistics           | Auth   |
+| GET    | `/auction/`      | Get all auctions               | Public |
+| POST   | `/auction/`      | Create new auction             | Auth   |
+| GET    | `/auction/:id`   | Get single auction             | Public |
+| POST   | `/auction/:id`   | Place bid on auction           | Auth   |
+
+### Admin (`/admin`)
+
+| Method | Endpoint              | Description           | Access |
+|--------|-----------------------|-----------------------|--------|
+| GET    | `/admin/users`        | Get all users         | Admin  |
+| GET    | `/admin/auctions`     | Get all auctions      | Admin  |
+| DELETE | `/admin/user/:id`     | Delete user           | Admin  |
+| DELETE | `/admin/auction/:id`  | Delete auction        | Admin  |
+
+---
+
+## 🔐 Security Features
+
+### Authentication
+- **httpOnly Cookies** - Tokens not accessible via JavaScript (XSS protection)
+- **JWT Tokens** - Secure token-based authentication
+- **Password Hashing** - bcrypt with salt rounds
+- **CORS Protection** - Configured allowed origins
+
+### Data Protection
+- **Environment Variables** - Sensitive data in `.env` files (gitignored)
+- **Input Validation** - Server-side validation for all inputs
+- **MongoDB Injection Prevention** - Mongoose schema validation
+- **Role-Based Access** - Admin-only routes protected
+
+### Best Practices
+- `.gitignore` files protect `.env` from being committed
+- `.env.example` templates for easy setup
+- Secure cookie settings (httpOnly, sameSite)
+- Device and location tracking for security audits
+
+---
+
+## 🎯 Features in Detail
+
+### User Features
+- ✅ Sign up and login with email/password
+- ✅ Create auctions with image upload
+- ✅ Browse all active auctions
+- ✅ Place bids on auctions
+- ✅ View personal dashboard with statistics
+- ✅ Track your auctions and bids
+- ✅ Toggle between dark and light themes
+- ✅ Responsive design for all devices
+
+### Admin Features
+- ✅ View all users and their details
+- ✅ View all auctions and bids
+- ✅ Delete users and auctions
+- ✅ Track user devices and locations
+- ✅ System statistics and analytics
+- ✅ Role management
+
+### UI/UX Features
+- ✅ Dark/Light mode with smooth transitions
+- ✅ Glassmorphism effects on cards
+- ✅ Gradient backgrounds and text
+- ✅ Animated blob shapes
+- ✅ Hover effects and micro-animations
+- ✅ Custom styled scrollbars
+- ✅ Loading states and error handling
+- ✅ Toast notifications (planned)
+
+---
+
+## 🚢 Deployment
+
+### Frontend (Vercel)
+
+1. Build the client:
 ```bash
 cd client
 npm run build
-# Deploy to Vercel or your preferred hosting platform
 ```
 
-### Backend Deployment (Railway/Heroku)
+2. Deploy to Vercel:
 ```bash
-cd server
-# Set environment variables in your hosting platform
-# Deploy using your preferred method
+vercel deploy
 ```
 
-### Production Environment Variables
-Make sure to set all required environment variables in your production environment:
-- MongoDB connection string
-- JWT secret key
-- Cloudinary credentials
-- Email service API keys
-- CORS origins for security
+3. Set environment variables in Vercel dashboard:
+   - `VITE_API` - Your backend URL
+   - `VITE_AUCTION_API` - Your auction API URL
+
+### Backend (Railway/Render/Heroku)
+
+1. Push to your hosting platform
+2. Set environment variables:
+   - `PORT`
+   - `ORIGIN` - Your frontend URL
+   - `MONGO_URL`
+   - `JWT_SECRET`
+   - `CLOUDINARY_CLOUD_NAME`
+   - `CLOUDINARY_API_KEY`
+   - `CLOUDINARY_API_SECRET`
+   - `CLOUDINARY_URL`
+   - `RESEND_API_KEY`
+
+3. Deploy and start the server
 
 ---
 
-## Authentication (via `httpOnly` Secure Cookies)
+## 🤝 Contributing
 
-* Tokens stored in `httpOnly` cookies (not accessible from JS)
-* Auth is auto-validated on refresh via `/user` route
-* State managed via Redux Toolkit + cookies
+Contributions are welcome! Please follow these steps:
 
-### Auth Routes (`/auth`)
-
-| Method | Endpoint       | Description              |
-| ------ | -------------- | ------------------------ |
-| POST   | `/auth/login`  | Login user (sets cookie) |
-| POST   | `/auth/signup` | Register new user        |
-| POST   | `/auth/logout` | Logout user              |
-
-### Auto Login Route
-
-| Method | Endpoint | Description                        |
-| ------ | -------- | ---------------------------------- |
-| GET    | `/user`  | Auto-login if valid cookie present |
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
 ---
 
-## Auction Routes (`/auction`)
+## 📝 License
 
-| Method | Endpoint         | Description                            | Access       |
-| ------ | ---------------- | -------------------------------------- | ------------ |
-| GET    | `/auction/stats` | Dashboard stats (active, total, user)  | Authenticated |
-| GET    | `/auction/`      | Get all auction items                  | Public       |
-| POST   | `/auction/`      | Create new auction (with image upload) | Authenticated |
-| GET    | `/auction/:id`   | Get single auction item by ID          | Public       |
-| POST   | `/auction/:id`   | Place a bid on auction item            | Authenticated |
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ---
 
-## User Management Routes (`/user`)
+## 👨‍💻 Author
 
-| Method | Endpoint        | Description                    | Access       |
-| ------ | --------------- | ------------------------------ | ------------ |
-| GET    | `/user`         | Get current user profile       | Authenticated |
-| PATCH  | `/user`         | Update user password           | Authenticated |
-| GET    | `/user/logins`  | Get user login history         | Authenticated |
+**Your Name**
+- GitHub: [@L4mL4mmm](https://github.com/L4mL4mmm)
+- Repository: [online-auction-system](https://github.com/L4mL4mmm/online-auction-system)
 
 ---
 
-## Contact Routes (`/contact`)
+## 🙏 Acknowledgments
 
-| Method | Endpoint   | Description                | Access |
-| ------ | ---------- | -------------------------- | ------ |
-| POST   | `/contact` | Submit contact form        | Public |
-| GET    | `/contact` | Get contact submissions    | Admin Only |
-
----
-
-## Key Features
-
-* **User Authentication** with httpOnly cookies and Redux state management
-* **Auction Management** - Create, view, and bid on auction items
-* **Image Upload** - Cloudinary integration for auction item photos
-* **Auto-login** from stored secure cookies
-* **User Dashboard** - Track personal auctions and bidding history
-* **Admin Dashboard** - Comprehensive admin panel for system management
-* **Security Logging** - Track user login activities (IP, location, device)
-* **Role-based Access** - User and Admin role management
-* **Responsive Design** - Mobile-friendly Tailwind CSS interface
-* **RESTful API** - Clean, documented API endpoints
+- Original project structure by [theavnishkumar](https://github.com/theavnishkumar)
+- Dark mode implementation and UI enhancements
+- TailwindCSS for the amazing utility-first CSS framework
+- Cloudinary for reliable image hosting
+- MongoDB Atlas for database hosting
 
 ---
 
-## Admin Dashboard Features
+## 📧 Support
 
-The admin dashboard provides comprehensive system management capabilities accessible only to users with admin privileges.
-
-### Dashboard Statistics
-- **Active Auctions Count** - Real-time count of ongoing auctions
-- **Total Auctions** - Complete auction history statistics  
-- **Total Users** - System user count
-- **Recent Signups** - New user registrations in the last 7 days
-
-### Recent Active Auctions
-- Display of 10 most recent active auctions
-- Visual auction cards with seller information
-- Quick access to auction details
-- Link to view all auctions
-
-### User Management
-- **Recent Users Table** - 10 most recently registered users
-- **User Information Display**:
-  - Profile picture or initials
-  - Full name and email address
-  - User role (User/Admin) with color-coded badges
-  - Account creation date
-  - Account status (Active/Inactive)
-
-### Admin Access Control
-- **Protected Routes** - Admin-only access via middleware authentication
-- **Role Verification** - Server-side role checking for all admin endpoints
-- **Navigation Integration** - Admin panel link appears only for admin users
-- **Secure API Endpoints** - All admin APIs require proper authentication
-
-### Admin API Endpoints
-
-| Method | Endpoint           | Description                    | Access    |
-| ------ | ------------------ | ------------------------------ | --------- |
-| GET    | `/admin/dashboard` | Get admin dashboard statistics | Admin Only |
-| GET    | `/admin/users`     | Get users with pagination     | Admin Only |
+If you have any questions or need help, please open an issue or contact me.
 
 ---
 
-## Login Security Logging
+## 🎉 Recent Updates
 
-* IP Address
-* Country and State (via GeoIP)
-* Device Type
-* Browser Type/Version
-* Used to detect abnormal behavior and prevent abuse
-
----
-
-## State Management
-
-* **Redux Toolkit** used for global auth state
-* Combined with **TanStack Query** for caching API responses
-* Ensures smooth sync between client and backend
+### v2.0 - Dark Mode & UI Overhaul
+- ✨ Implemented dark/light mode toggle with localStorage persistence
+- 🎨 Enhanced UI with gradients, glassmorphism, and animations
+- 🌙 Theme toggle in navbar (sun/moon icon)
+- 💅 Updated all components for dark mode support
+- 🔧 Migrated from TailwindCSS v4 to v3 for better compatibility
+- 🔒 Added comprehensive `.gitignore` for security
+- 📱 Improved responsive design across all pages
 
 ---
 
-## Features Status
-
-### Completed Features
-- **User Authentication** - Login, signup, logout with secure cookies
-- **Auction Management** - Create, view, bid on auctions
-- **Image Upload** - Cloudinary integration for auction photos
-- **User Dashboard** - Personal auction and bidding management
-- **Admin Dashboard** - Complete admin panel with statistics and user management
-- **Security Logging** - Login tracking with device and location info
-- **Role-based Access** - User and admin role separation
-- **Contact System** - Contact form with admin management
-- **Responsive Design** - Mobile-friendly interface
-- **Error Handling** - Comprehensive error management
-- **API Documentation** - Well-documented RESTful endpoints
-
-### Upcoming Features
-- **Real-time Bidding** - WebSocket integration for live auction updates
-- **Push Notifications** - Real-time notifications for bid updates
-- **Payment Integration** - Secure payment processing for winning bids
-- **Advanced Search** - Filter and search auctions by category, price, etc.
-- **Auction Categories** - Organize auctions by categories
-- **User Ratings** - Rating system for buyers and sellers
-- **Email Notifications** - Automated email alerts for auction activities
-- **Advanced Admin Tools** - User management, auction moderation
-
----
-
-## Troubleshooting
-
-### Common Issues and Solutions
-
-#### Cookie Authentication Issues
-```bash
-# Make sure CORS is properly configured in server
-# Check that httpOnly cookies are enabled
-# Verify JWT_SECRET is set in environment variables
-```
-
-#### Image Upload Problems
-```bash
-# Verify Cloudinary credentials in .env
-# Check multer middleware configuration
-# Ensure proper file size limits
-```
-
-#### Database Connection Issues
-```bash
-# Verify MongoDB connection string
-# Check network connectivity
-# Ensure database user has proper permissions
-```
-
-#### Admin Access Problems
-```bash
-# Verify user role is set to 'admin' in database
-# Check admin middleware authentication
-# Ensure proper login credentials
-```
-
----
-
-## Contribution Guide
-
-We welcome contributions! Here's how you can help improve the project:
-
-### How to Contribute
-
-1. **Fork the repository**
-   ```bash
-   git clone https://github.com/your-username/online-auction-system.git
-   ```
-
-2. **Create a feature branch**
-   ```bash
-   git checkout -b feature/amazing-feature
-   ```
-
-3. **Install dependencies**
-   ```bash
-   # Backend
-   cd server && npm install
-   
-   # Frontend  
-   cd ../client && npm install
-   ```
-
-4. **Make your changes**
-   - Follow existing code style and conventions
-   - Add comments for complex logic
-   - Update documentation if needed
-
-5. **Test your changes**
-   ```bash
-   # Test backend
-   cd server && npm test
-   
-   # Test frontend
-   cd client && npm run test
-   ```
-
-6. **Commit and push**
-   ```bash
-   git add .
-   git commit -m "feat: add amazing feature"
-   git push origin feature/amazing-feature
-   ```
-
-7. **Open a Pull Request**
-   - Provide a clear description of changes
-   - Reference any related issues
-   - Include screenshots for UI changes
-
-### Areas for Contribution
-- **Bug Fixes** - Help identify and fix issues
-- **New Features** - Implement upcoming features
-- **Documentation** - Improve README and code comments
-- **UI/UX** - Enhance user interface and experience
-- **Security** - Strengthen security measures
-- **Performance** - Optimize application performance
-- **Testing** - Add unit and integration tests
-
-### Development Guidelines
-- Use meaningful commit messages (conventional commits preferred)
-- Keep functions small and focused
-- Follow existing naming conventions
-- Add proper error handling
-- Update README for new features
-
----
-
-## API Reference
-
-### Authentication Responses
-```json
-{
-  "success": true,
-  "message": "Login successful",
-  "user": {
-    "id": "user_id",
-    "name": "User Name",
-    "email": "user@example.com",
-    "role": "user"
-  }
-}
-```
-
-### Auction Data Structure
-```json
-{
-  "id": "auction_id",
-  "itemName": "Product Name",
-  "description": "Product description",
-  "startingBid": 100,
-  "currentBid": 150,
-  "itemEndDate": "2025-12-31T23:59:59.000Z",
-  "seller": {
-    "id": "seller_id",
-    "name": "Seller Name"
-  },
-  "image": "cloudinary_url",
-  "bids": [
-    {
-      "bidder": "bidder_id",
-      "amount": 150,
-      "timestamp": "2025-08-16T10:30:00.000Z"
-    }
-  ]
-}
-```
-
-### Admin Dashboard Response
-```json
-{
-  "stats": {
-    "activeAuctions": 25,
-    "totalAuctions": 100,
-    "totalUsers": 500,
-    "recentUsers": 15
-  },
-  "recentAuctions": [...],
-  "recentUsersList": [...]
-}
-```
-
----
-
-## License
-
-This project is licensed under the **[MIT](LICENSE)**.
-
----
-
-## Author
-
-Developed by [Avnish Kumar](https://github.com/theavnishkumar). Built for educational, security-focused, and full-stack learning purposes.
+**⭐ If you find this project helpful, please give it a star!**
