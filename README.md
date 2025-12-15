@@ -199,13 +199,13 @@ Create `server/.env` file:
 ```env
 PORT=3000
 ORIGIN=http://localhost:5173
-MONGO_URL=mongodb+srv://username:password@cluster.mongodb.net/auction
-JWT_SECRET=your-super-secret-jwt-key-here
-CLOUDINARY_CLOUD_NAME=your-cloud-name
-CLOUDINARY_API_KEY=your-api-key
-CLOUDINARY_API_SECRET=your-api-secret
-CLOUDINARY_URL=cloudinary://api_key:api_secret@cloud_name
-RESEND_API_KEY=your-resend-api-key
+MONGO_URL=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/<database>
+JWT_SECRET=<your-super-secret-jwt-key-here>
+CLOUDINARY_CLOUD_NAME=<your-cloud-name>
+CLOUDINARY_API_KEY=<your-api-key>
+CLOUDINARY_API_SECRET=<your-api-secret>
+CLOUDINARY_URL=cloudinary://<api_key>:<api_secret>@<cloud_name>
+RESEND_API_KEY=<your-resend-api-key>
 ```
 
 Start the server:
